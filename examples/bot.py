@@ -1,10 +1,10 @@
 """A voice bot with a face. Run it with Pipecat's runner:
 
-    pip install pipecat-callyourai "pipecat-ai[webrtc,daily,runner,deepgram,openai,cartesia,silero]"
+    pip install pipecat-callyourai "pipecat-ai[webrtc,daily,runner,soniox,openrouter,silero]"
     python bot.py                 # then open http://localhost:7860
     python bot.py -t daily        # in a Daily room
 
-Environment: CALLYOURAI_API_KEY, CALLYOURAI_AVATAR_ID, DEEPGRAM_API_KEY, OPENAI_API_KEY, CARTESIA_API_KEY.
+Environment: CALLYOURAI_API_KEY, CALLYOURAI_AVATAR_ID, SONIOX_API_KEY, OPENROUTER_API_KEY.
 """
 
 import os
@@ -18,9 +18,9 @@ from pipecat.processors.aggregators.llm_context import LLMContext
 from pipecat.processors.aggregators.llm_response_universal import LLMContextAggregatorPair, LLMUserAggregatorParams
 from pipecat.runner.types import RunnerArguments
 from pipecat.runner.utils import create_transport
-from pipecat.services.cartesia.tts import CartesiaTTSService
-from pipecat.services.deepgram.stt import DeepgramSTTService
-from pipecat.services.openai.llm import OpenAILLMService
+from pipecat.services.openrouter.llm import OpenRouterLLMService
+from pipecat.services.soniox.stt import SonioxSTTService
+from pipecat.services.soniox.tts import SonioxTTSService
 from pipecat.transports.base_transport import TransportParams
 from pipecat.transports.daily.transport import DailyParams
 
@@ -40,10 +40,10 @@ async def bot(runner_args: RunnerArguments):
     )
     pipeline = Pipeline([
         transport.input(),
-        DeepgramSTTService(api_key=os.environ["DEEPGRAM_API_KEY"]),
+        SonioxSTTService(api_key=os.environ["SONIOX_API_KEY"]),
         aggregators.user(),
-        OpenAILLMService(api_key=os.environ["OPENAI_API_KEY"]),
-        CartesiaTTSService(api_key=os.environ["CARTESIA_API_KEY"], voice_id="71a7ad14-091c-4e8e-a314-022ece01c121"),
+        OpenRouterLLMService(api_key=os.environ["OPENROUTER_API_KEY"]),
+        SonioxTTSService(api_key=os.environ["SONIOX_API_KEY"]),
         CallyouraiVideoService(avatar_id=os.environ["CALLYOURAI_AVATAR_ID"]),
         transport.output(),
         aggregators.assistant(),
