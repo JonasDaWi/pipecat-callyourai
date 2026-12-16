@@ -58,8 +58,8 @@ What the bot's TTS produced is replaced by the audio that comes back with the vi
 ```python
 CallyouraiVideoService(
     avatar_id="...",
-    wait_seconds=60,  # every avatar busy: wait up to this long (max 120) instead of failing at once
-    hd=True,  # Live HD: sharper video, can take longer to start
+    wait_seconds=120,  # every avatar busy: wait up to this long (max 120) instead of failing at once
+    hd=True,  # Live HD: sharper video; it can take a minute or two to start, so set wait_seconds
     background_url="https://example.com/office.mp4",  # beta: looping video or image behind the avatar; not with hd
     max_minutes=30,
 )
